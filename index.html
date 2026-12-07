@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Goran Wong – Infrastructure & DevOps Specialist</title>
+  <meta name="description" content="Senior Infrastructure & Automation Specialist | Google Cloud Certified | Ansible · Terraform · Linux" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0ea5e9;
+      --accent-soft: #e0f2fe;
+      --border: #e2e8f0;
+      --header-bg: #0f172a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 0;
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--card);
+      min-height: 100vh;
+      box-shadow: 0 0 40px rgba(0,0,0,0.06);
+    }
+
+    /* Header */
+    header {
+      background: var(--header-bg);
+      color: white;
+      padding: 2.75rem 2.5rem 2.25rem;
+    }
+
+    .header-content {
+      max-width: 800px;
+    }
+
+    h1 {
+      font-size: 2.35rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.4rem;
+    }
+
+    .subtitle {
+      color: #7dd3fc;
+      font-size: 1.2rem;
+      font-weight: 500;
+      margin-bottom: 1.1rem;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    .links a {
+      color: #94a3b8;
+      text-decoration: none;
+      transition: color 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .links a:hover { color: #7dd3fc; }
+
+    /* Main content */
+    main {
+      padding: 2.5rem 2.5rem 3rem;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    h2 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    h2::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .summary {
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+    }
+
+    .skill-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .skill-value {
+      font-size: 0.98rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* Certs */
+    .certs {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .cert {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding: 0.85rem 1.1rem;
+      background: var(--accent-soft);
+      border-radius: 8px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .cert-name {
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    .cert-date {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* Experience */
+    .job {
+      margin-bottom: 2rem;
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .job:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .job-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+
+    .job-company {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .job-meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    ul {
+      margin-top: 0.5rem;
+      padding-left: 1.2rem;
+    }
+
+    li {
+      margin-bottom: 0.45rem;
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    /* Education */
+    .education {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 1rem 1.15rem;
+      background: var(--bg);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .edu-title {
+      font-weight: 600;
+      font-size: 1.02rem;
+    }
+
+    .edu-school {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1.5rem 2rem;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    footer a:hover { text-decoration: underline; }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      header, main {
+        padding-left: 1.35rem;
+        padding-right: 1.35rem;
+      }
+      h1 { font-size: 1.85rem; }
+      .subtitle { font-size: 1.05rem; }
+      .job-header { flex-direction: column; gap: 0.2rem; }
+    }
+
+    /* Print friendly */
+    @media print {
+      body { background: white; }
+      .page { box-shadow: none; }
+      header { background: #0f172a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="header-content">
+        <h1>Goran Wong</h1>
+        <div class="subtitle">Senior Infrastructure & Automation Specialist</div>
+        <div class="links">
+          <a href="https://github.com/goranwong" target="_blank" rel="noopener">github.com/goranwong</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <h2>Professional Summary</h2>
+        <p class="summary">
+          Senior Infrastructure & Automation Specialist with 15+ years of experience supporting mission-critical systems in large-scale banking environments. Proven track record delivering operational reliability, Ansible-driven automation, vulnerability remediation, and high-availability infrastructure. Strong foundation in Linux systems administration, operational automation, and regulated financial services environments. Recently earned Google Cloud Professional Cloud DevOps Engineer and Associate Cloud Engineer certifications. Actively building Terraform and GCP infrastructure-as-code projects to move toward cloud, platform, and DevOps engineering.
+        </p>
+      </section>
+
+      <section>
+        <h2>Technical Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <div class="skill-label">UNIX / Linux</div>
+            <div class="skill-value">AIX · RHEL · Solaris</div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-label">Cloud</div>
+            <div class="skill-value">Google Cloud Platform (Certified) · AWS</div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-label">Containers</div>
+            <div class="skill-value">Docker · Podman · Kubernetes</div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-label">Automation / IaC</div>
+            <div class="skill-value">Ansible · Terraform · Shell Scripting</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Certifications</h2>
+        <div class="certs">
+          <div class="cert">
+            <span class="cert-name">HashiCorp Certified Terraform Associate (004)</span>
+            <span class="cert-date">October 2026</span>
+          </div>
+          <div class="cert">
+            <span class="cert-name">Google Cloud Professional Cloud DevOps Engineer</span>
+            <span class="cert-date">April 2026</span>
+          </div>
+          <div class="cert">
+            <span class="cert-name">Google Cloud Associate Cloud Engineer</span>
+            <span class="cert-date">October 2025</span>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Professional Experience</h2>
+
+        <div class="job">
+          <div class="job-header">
+            <div>
+              <span class="job-title">Technical Specialist Advisory</span>
+              <span class="job-company"> · Scotiabank</span>
+            </div>
+            <div class="job-meta">Aug 2017 – Present · Toronto</div>
+          </div>
+          <ul>
+            <li>Provide operational support for mission-critical banking platforms, ensuring high availability, reliability, and secure operations.</li>
+            <li>Resolve system and application issues using ServiceNow and PagerDuty for incident tracking, alerting, and coordination.</li>
+            <li>Designed and implemented Ansible automation for recurring operational and middleware patching, with version-controlled playbooks in Bitbucket — significantly reducing manual overhead.</li>
+            <li>Coordinate cross-functional delivery with development, security, and platform teams for major releases and platform changes.</li>
+            <li>Built and maintained a comprehensive library of runbooks, implementation guides, BCP runbooks, and operational procedures.</li>
+            <li>Support monitoring and observability improvements using Dynatrace and internal dashboards.</li>
+            <li>Remediate vulnerabilities and audit findings to ensure compliance with internal controls and regulatory expectations.</li>
+            <li>Participate in DR/BCP testing and ensure systems meet resilience and compliance requirements.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-header">
+            <div>
+              <span class="job-title">Professional System Engineer</span>
+              <span class="job-company"> · DXC Technology</span>
+            </div>
+            <div class="job-meta">Mar 2011 – Jun 2017 · Hong Kong</div>
+          </div>
+          <ul>
+            <li>Implemented and maintained core infrastructure including IBM Power Systems, VIO servers, NPIV, SEA failover, and Live Partition Mobility (LPM).</li>
+            <li>Managed and optimized a fleet of 200+ AIX servers, performing incident response, performance tuning, and root cause analysis that improved system stability.</li>
+            <li>Led patching, upgrades, and secure configuration initiatives to maintain platform integrity and compliance.</li>
+            <li>Deployed 9 × IBM Power 750/850 servers with dual VIO configurations supporting 300+ client LPARs across the Asia-Pacific region.</li>
+            <li>Implemented IBM Live Partition Mobility (LPM) for zero-downtime migrations of critical business applications.</li>
+            <li>Authored comprehensive operational procedures, recovery guides, and runbooks to standardize support processes.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-header">
+            <div>
+              <span class="job-title">System Administrator</span>
+              <span class="job-company"> · Bank of China (Hong Kong)</span>
+            </div>
+            <div class="job-meta">Nov 2005 – Mar 2011 · Hong Kong</div>
+          </div>
+          <ul>
+            <li>Provisioned and managed AIX LPARs and IBM Power Systems resources for mission-critical workloads.</li>
+            <li>Performed full lifecycle AIX LPAR setup including installation, configuration, patching, tuning, and performance optimization.</li>
+            <li>Developed UNIX shell scripts integrated with SQL to automate recurring database and operational tasks.</li>
+            <li>Designed and implemented a NIM-based methodology for system installation and recovery, replacing the legacy tape-based restore process.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Education</h2>
+        <div class="education">
+          <div>
+            <div class="edu-title">Bachelor of Engineering Science, Computer Engineering</div>
+            <div class="edu-school">University of Western Ontario</div>
+          </div>
+          <div class="job-meta">2001</div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Code & portfolio examples → <a href="https://github.com/goranwong" target="_blank" rel="noopener">github.com/goranwong</a>
+    </footer>
+  </div>
+</body>
+</html>
