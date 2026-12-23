@@ -62,9 +62,10 @@
 
     .links {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem 1.5rem;
-      font-size: 0.95rem;
+      flex-wrap: nowrap;
+      gap: 1.25rem;
+      font-size: 0.9rem;
+      overflow-x: auto;
     }
 
     .links a {
@@ -191,18 +192,33 @@
     }
 
     .job-header {
+      margin-bottom: 0.65rem;
+    }
+
+    .job-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: baseline;
       flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.65rem;
+      gap: 0.35rem 1rem;
     }
 
     .job-title {
       font-weight: 700;
       font-size: 1.1rem;
       color: var(--text);
+    }
+
+    .job-dates {
+      color: var(--muted);
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .job-sub {
+      margin-top: 0.15rem;
+      color: var(--muted);
+      font-size: 0.95rem;
     }
 
     .job-company {
@@ -213,7 +229,6 @@
     .job-meta {
       color: var(--muted);
       font-size: 0.9rem;
-      white-space: nowrap;
     }
 
     ul {
@@ -276,7 +291,12 @@
       }
       h1 { font-size: 1.85rem; }
       .subtitle { font-size: 1.05rem; }
-      .job-header { flex-direction: column; gap: 0.2rem; }
+      .job-top { flex-direction: column; gap: 0.15rem; }
+      .job-dates { text-align: left; }
+      .links {
+        flex-wrap: wrap;
+        gap: 0.65rem 1rem;
+      }
     }
 
     /* Print friendly */
@@ -350,7 +370,7 @@
           </div>
           <div class="skill-card">
             <div class="skill-label">Automation / IaC</div>
-            <div class="skill-value">Ansible · Terraform · Shell Scripting · Python</div>
+            <div class="skill-value">Ansible · Terraform · Shell Scripting</div>
           </div>
         </div>
       </section>
@@ -378,11 +398,11 @@
 
         <div class="job">
           <div class="job-header">
-            <div>
+            <div class="job-top">
               <span class="job-title">Technical Specialist Advisory</span>
-              <span class="job-company"> · Scotiabank</span>
+              <span class="job-dates">Aug 2017 – Present</span>
             </div>
-            <div class="job-meta">Aug 2017 – Present · Toronto</div>
+            <div class="job-sub"><span class="job-company">Scotiabank</span> | Toronto</div>
           </div>
           <ul>
             <li>Provide operational support for mission-critical banking platforms, ensuring high availability, reliability, and secure operations.</li>
@@ -398,11 +418,11 @@
 
         <div class="job">
           <div class="job-header">
-            <div>
+            <div class="job-top">
               <span class="job-title">Professional System Engineer</span>
-              <span class="job-company"> · DXC Technology</span>
+              <span class="job-dates">Mar 2011 – Jun 2017</span>
             </div>
-            <div class="job-meta">Mar 2011 – Jun 2017 · Hong Kong</div>
+            <div class="job-sub"><span class="job-company">DXC Technology</span> | Hong Kong</div>
           </div>
           <ul>
             <li>Implemented and maintained core infrastructure including IBM Power Systems, VIO servers, NPIV, SEA failover, and Live Partition Mobility (LPM).</li>
@@ -416,11 +436,11 @@
 
         <div class="job">
           <div class="job-header">
-            <div>
+            <div class="job-top">
               <span class="job-title">System Administrator</span>
-              <span class="job-company"> · Bank of China (Hong Kong)</span>
+              <span class="job-dates">Nov 2005 – Mar 2011</span>
             </div>
-            <div class="job-meta">Nov 2005 – Mar 2011 · Hong Kong</div>
+            <div class="job-sub"><span class="job-company">Bank of China (Hong Kong)</span> | Hong Kong</div>
           </div>
           <ul>
             <li>Provisioned and managed AIX LPARs and IBM Power Systems resources for mission-critical workloads.</li>
